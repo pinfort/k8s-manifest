@@ -547,6 +547,50 @@
     setInterval(fn, ms);
   }
 
+  function setupPages() {
+    var pager = $('pages');
+    var nav = document.querySelector('.page-nav');
+    var pages = Array.from(pager.children);
+    var idleTimer;
+    function goHome() {
+      pager.scrollLeft = 0;
+    }
+    function resetIdleTimer() {
+      clearTimeout(idleTimer);
+      if (pager.scrollLeft >= pager.clientWidth / 2) {
+        idleTimer = setTimeout(goHome, 2 * 60 * 1000);
+      }
+    }
+    var buttons = pages.map(function (page) {
+      var button = document.createElement('button');
+      button.type = 'button';
+      button.setAttribute('aria-label', page.getAttribute('aria-label'));
+      button.setAttribute('aria-controls', page.id);
+      button.addEventListener('click', function () {
+        pager.scrollLeft = pages.indexOf(page) * pager.clientWidth;
+      });
+      nav.appendChild(button);
+      return button;
+    });
+    function updateCurrent() {
+      var current = Math.max(0, Math.min(pages.length - 1, Math.round(pager.scrollLeft / pager.clientWidth)));
+      buttons.forEach(function (button, index) {
+        if (index === current) button.setAttribute('aria-current', 'page');
+        else button.removeAttribute('aria-current');
+      });
+      resetIdleTimer();
+    }
+    ['pointerdown', 'pointermove', 'pointerup', 'keydown', 'wheel'].forEach(function (event) {
+      document.addEventListener(event, resetIdleTimer, { passive: true });
+    });
+    history.scrollRestoration = 'manual';
+    window.addEventListener('pageshow', goHome);
+    pager.addEventListener('scroll', updateCurrent);
+    window.addEventListener('resize', updateCurrent);
+    updateCurrent();
+  }
+
+  setupPages();
   renderClock();
   render();
   every(1000, renderClock);

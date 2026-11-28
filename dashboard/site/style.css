@@ -32,13 +32,55 @@ html, body {
 }
 
 body {
-  min-height: 100vh;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
   padding: 16px;
   padding-top: calc(16px + env(safe-area-inset-top));
   transition: opacity 2s;
 }
 
 body.night { opacity: 0.35; }
+
+.pages {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.pages::-webkit-scrollbar { display: none; }
+.page {
+  flex: 0 0 100%;
+  min-width: 0;
+  overflow-y: auto;
+  scroll-snap-align: start;
+}
+.empty-page { color: var(--muted); text-align: center; }
+.page-nav { display: flex; justify-content: center; }
+.page-nav button {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  background: transparent;
+  color: var(--muted);
+  border: 0;
+  font: inherit;
+  cursor: pointer;
+}
+.page-nav button::before {
+  content: "";
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+}
+.page-nav button[aria-current="page"]::before {
+  color: var(--text);
+  background: currentColor;
+}
 
 .hidden { display: none !important; }
 
