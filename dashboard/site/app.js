@@ -106,7 +106,7 @@
     var h = now.getHours();
     var s = CONFIG.nightStartHour, e = CONFIG.nightEndHour;
     var night = s === e ? false : (s < e ? (h >= s && h < e) : (h >= s || h < e));
-    document.body.className = night ? 'night' : '';
+    document.body.classList.toggle('night', night);
   }
 
   // ---------------------------------------------------------------- kuma
