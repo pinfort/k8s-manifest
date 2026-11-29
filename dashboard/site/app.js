@@ -16,6 +16,7 @@
     // Show the red "stale" frame when a source hasn't updated for this long.
     staleAfterMs: 3 * 60 * 1000,
     // Reload the whole page periodically so a long-running tab doesn't degrade.
+    pageIdleMs: 2 * 60 * 1000, // back to the first page after this long untouched
     reloadEveryMs: 6 * 60 * 60 * 1000,
     beatsShown: 30,
     // Open-Meteo (no API key, CORS allowed). Fetched directly by the browser.
@@ -547,47 +548,61 @@
     setInterval(fn, ms);
   }
 
+  // Pages: horizontal scroll-snap. A page with the `hidden` attribute is left out;
+  // with only one visible page there's no swiping and no dots.
   function setupPages() {
     var pager = $('pages');
     var nav = document.querySelector('.page-nav');
-    var pages = Array.from(pager.children);
+    var pages = Array.from(pager.children).filter(function (page) { return !page.hidden; });
+    if (pages.length < 2) {
+      document.body.classList.add('single-page');
+      return;
+    }
+    var current = 0;
     var idleTimer;
+    function goTo(index) {
+      pager.scrollLeft = index * pager.clientWidth;
+    }
     function goHome() {
-      pager.scrollLeft = 0;
+      goTo(0);
     }
     function resetIdleTimer() {
       clearTimeout(idleTimer);
-      if (pager.scrollLeft >= pager.clientWidth / 2) {
-        idleTimer = setTimeout(goHome, 2 * 60 * 1000);
-      }
+      if (current !== 0) idleTimer = setTimeout(goHome, CONFIG.pageIdleMs);
     }
-    var buttons = pages.map(function (page) {
+    var buttons = pages.map(function (page, index) {
       var button = document.createElement('button');
       button.type = 'button';
       button.setAttribute('aria-label', page.getAttribute('aria-label'));
       button.setAttribute('aria-controls', page.id);
-      button.addEventListener('click', function () {
-        pager.scrollLeft = pages.indexOf(page) * pager.clientWidth;
-      });
+      button.addEventListener('click', function () { goTo(index); });
       nav.appendChild(button);
       return button;
     });
-    function updateCurrent() {
-      var current = Math.max(0, Math.min(pages.length - 1, Math.round(pager.scrollLeft / pager.clientWidth)));
-      buttons.forEach(function (button, index) {
-        if (index === current) button.setAttribute('aria-current', 'page');
+    function onScroll() {
+      var index = Math.max(0, Math.min(pages.length - 1, Math.round(pager.scrollLeft / pager.clientWidth)));
+      if (index !== current) {
+        current = index;
+        resetIdleTimer();
+      }
+      buttons.forEach(function (button, i) {
+        if (i === current) button.setAttribute('aria-current', 'page');
         else button.removeAttribute('aria-current');
       });
-      resetIdleTimer();
+    }
+    // Rotation changes clientWidth but not scrollLeft: re-align to the page we were on.
+    function onResize() {
+      goTo(current);
     }
     ['pointerdown', 'pointermove', 'pointerup', 'keydown', 'wheel'].forEach(function (event) {
       document.addEventListener(event, resetIdleTimer, { passive: true });
     });
     history.scrollRestoration = 'manual';
     window.addEventListener('pageshow', goHome);
-    pager.addEventListener('scroll', updateCurrent);
-    window.addEventListener('resize', updateCurrent);
-    updateCurrent();
+    pager.addEventListener('scroll', onScroll);
+    window.addEventListener('resize', onResize);
+    goHome();
+    onScroll();
   }
 
   setupPages();

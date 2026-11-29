@@ -31,8 +31,10 @@ html, body {
   user-select: none;
 }
 
+/* 100% (not 100vh): in a Safari tab, 100vh is taller than the visible area. */
+html { height: 100%; }
 body {
-  height: 100vh;
+  height: 100%;
   display: flex;
   flex-direction: column;
   padding: 16px;
@@ -57,11 +59,21 @@ body.night { opacity: 0.35; }
   overflow-y: auto;
   scroll-snap-align: start;
 }
-.empty-page { color: var(--muted); text-align: center; }
-.page-nav { display: flex; justify-content: center; }
+/* Dots float in the bottom padding so page 1 keeps the full height. */
+.page-nav {
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  height: 16px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 5;
+}
+.single-page .page-nav { display: none; }
+.single-page .pages { overflow-x: hidden; }
 .page-nav button {
-  width: 44px;
-  height: 44px;
+  width: 32px;
+  height: 16px;
   padding: 0;
   background: transparent;
   color: var(--muted);
@@ -71,9 +83,10 @@ body.night { opacity: 0.35; }
 }
 .page-nav button::before {
   content: "";
-  display: inline-block;
-  width: 9px;
-  height: 9px;
+  display: block;
+  margin: 0 auto;
+  width: 8px;
+  height: 8px;
   border: 1px solid currentColor;
   border-radius: 50%;
 }
