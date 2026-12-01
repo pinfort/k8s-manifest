@@ -17,6 +17,7 @@ configMapGenerator:
   files:
   - site/index.html
   - site/app.js
+  - site/shopping.js
   - site/style.css
 # nginx config; envsubst fills in ${K8S_TOKEN} at container start.
 - name: dashboard-nginx
