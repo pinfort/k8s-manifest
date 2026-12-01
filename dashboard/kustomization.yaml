@@ -11,7 +11,8 @@ resources:
 - service.yaml
 
 configMapGenerator:
-# Static dashboard served by nginx.
+# Static site. Source of truth is the pinfort "dashboard" project; copy it here with
+# its `npm run sync` (scripts/sync-to-manifest.sh). Don't edit these files by hand.
 - name: dashboard-site
   files:
   - site/index.html
