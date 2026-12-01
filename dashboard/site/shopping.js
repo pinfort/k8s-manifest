@@ -31,6 +31,23 @@
     error.hidden = !message;
   }
 
+  // A stored item, or null if the entry is broken. A broken entry is skipped so the
+  // rest of the list still shows; the storage error message is only for when
+  // localStorage itself can't be read.
+  function parseItem(raw) {
+    var item;
+    try {
+      item = JSON.parse(raw);
+    } catch (e) {
+      return null;
+    }
+    if (!item || typeof item !== 'object') return null;
+    if (typeof item.name !== 'string' || !item.name) return null;
+    if (typeof item.store !== 'string') return null;
+    if (typeof item.due !== 'number' || !isFinite(item.due)) return null;
+    return item;
+  }
+
   function render() {
     var items = [];
     var names = new Set();
@@ -40,7 +57,7 @@
         if (!key) continue;
         if (key.startsWith(historyPrefix)) names.add(key.slice(historyPrefix.length));
         if (key.startsWith(itemPrefix)) {
-          var item = JSON.parse(localStorage.getItem(key));
+          var item = parseItem(localStorage.getItem(key));
           if (!item) continue;
           items.push({ key: key, item: item });
           names.add(item.name);
