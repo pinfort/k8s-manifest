@@ -11,12 +11,12 @@ resources:
 - service.yaml
 
 configMapGenerator:
-# Static site. Source of truth is the pinfort "dashboard" project; copy it here with
-# its `npm run sync` (scripts/sync-to-manifest.sh). Don't edit these files by hand.
+# Static dashboard served by nginx.
 - name: dashboard-site
   files:
   - site/index.html
   - site/app.js
+  - site/shopping.js
   - site/style.css
 # nginx config; envsubst fills in ${K8S_TOKEN} at container start.
 - name: dashboard-nginx

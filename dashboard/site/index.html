@@ -48,11 +48,28 @@
         <div id="weather" class="weather"></div>
       </section>
     </div>
-    <!-- Second page: remove `hidden` once it has content. Pages with `hidden` are skipped. -->
-    <div class="page" id="additional" role="region" aria-label="追加ページ" hidden>
+    <div class="page" id="shopping" role="region" aria-label="買い物リスト">
+      <section class="panel">
+        <h2 class="panel-title">買い物リスト</h2>
+        <form id="shopping-form">
+          <label>なにを<input id="shopping-name" list="shopping-history" required placeholder="品名を入力または選択"></label>
+          <datalist id="shopping-history"></datalist>
+          <label>どこで<select id="shopping-store">
+            <option>スーパー</option><option>ホームセンター</option><option>薬局</option>
+          </select></label>
+          <label>いつまでに<select id="shopping-deadline">
+            <option value="0">すぐに</option><option value="3">三日後までに</option><option value="7">一週間後までに</option>
+          </select></label>
+          <button type="submit">登録</button>
+        </form>
+        <p id="shopping-error" role="alert" hidden></p>
+        <ul id="shopping-list" aria-label="登録済みの品物"></ul>
+        <p id="shopping-empty">買い物リストは空です。</p>
+      </section>
     </div>
   </main>
   <nav class="page-nav" aria-label="ページ切り替え"></nav>
   <script src="app.js"></script>
+  <script src="shopping.js"></script>
 </body>
 </html>
