@@ -16,36 +16,43 @@
     <span id="stale-text">データの更新が止まっています</span>
   </div>
 
-  <header class="header">
-    <div class="clock">
-      <div id="time" class="time">--:--</div>
-      <div id="date" class="date"></div>
-    </div>
-    <div id="summary" class="summary summary-unknown">
-      <div id="summary-title" class="summary-title">読み込み中…</div>
-      <div id="summary-detail" class="summary-detail"></div>
-    </div>
-  </header>
+  <main class="pages" id="pages">
+    <div class="page" id="overview" role="region" aria-label="概要">
+      <header class="header">
+        <div class="clock">
+          <div id="time" class="time">--:--</div>
+          <div id="date" class="date"></div>
+        </div>
+        <div id="summary" class="summary summary-unknown">
+          <div id="summary-title" class="summary-title">読み込み中…</div>
+          <div id="summary-detail" class="summary-detail"></div>
+        </div>
+      </header>
 
-  <main class="main">
-    <section class="panel panel-monitors">
-      <h2 class="panel-title">サービス <span id="monitors-updated" class="updated"></span></h2>
-      <div id="monitors" class="monitors"></div>
-    </section>
+      <div class="main">
+        <section class="panel panel-monitors">
+          <h2 class="panel-title">サービス <span id="monitors-updated" class="updated"></span></h2>
+          <div id="monitors" class="monitors"></div>
+        </section>
 
-    <section class="panel panel-cluster">
-      <h2 class="panel-title">クラスタ <span id="cluster-updated" class="updated"></span></h2>
-      <div id="nodes" class="nodes"></div>
-      <h3 class="subtitle">問題のある Pod</h3>
-      <div id="pods" class="pods"></div>
-    </section>
+        <section class="panel panel-cluster">
+          <h2 class="panel-title">クラスタ <span id="cluster-updated" class="updated"></span></h2>
+          <div id="nodes" class="nodes"></div>
+          <h3 class="subtitle">問題のある Pod</h3>
+          <div id="pods" class="pods"></div>
+        </section>
+      </div>
+
+      <section class="panel panel-weather">
+        <h2 class="panel-title">天気 <span id="weather-updated" class="updated"></span></h2>
+        <div id="weather" class="weather"></div>
+      </section>
+    </div>
+    <!-- Second page: remove `hidden` once it has content. Pages with `hidden` are skipped. -->
+    <div class="page" id="additional" role="region" aria-label="追加ページ" hidden>
+    </div>
   </main>
-
-  <section class="panel panel-weather">
-    <h2 class="panel-title">天気 <span id="weather-updated" class="updated"></span></h2>
-    <div id="weather" class="weather"></div>
-  </section>
-
+  <nav class="page-nav" aria-label="ページ切り替え"></nav>
   <script src="app.js"></script>
 </body>
 </html>

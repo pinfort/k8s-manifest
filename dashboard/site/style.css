@@ -31,14 +31,69 @@ html, body {
   user-select: none;
 }
 
+/* 100% (not 100vh): in a Safari tab, 100vh is taller than the visible area. */
+html { height: 100%; }
 body {
-  min-height: 100vh;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
   padding: 16px;
   padding-top: calc(16px + env(safe-area-inset-top));
   transition: opacity 2s;
 }
 
 body.night { opacity: 0.35; }
+
+.pages {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.pages::-webkit-scrollbar { display: none; }
+.page {
+  flex: 0 0 100%;
+  min-width: 0;
+  overflow-y: auto;
+  scroll-snap-align: start;
+}
+/* Dots float in the bottom padding so page 1 keeps the full height. */
+.page-nav {
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  height: 16px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 5;
+}
+.single-page .page-nav { display: none; }
+.single-page .pages { overflow-x: hidden; }
+.page-nav button {
+  width: 32px;
+  height: 16px;
+  padding: 0;
+  background: transparent;
+  color: var(--muted);
+  border: 0;
+  font: inherit;
+  cursor: pointer;
+}
+.page-nav button::before {
+  content: "";
+  display: block;
+  margin: 0 auto;
+  width: 8px;
+  height: 8px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+}
+.page-nav button[aria-current="page"]::before {
+  color: var(--text);
+  background: currentColor;
+}
 
 .hidden { display: none !important; }
 
