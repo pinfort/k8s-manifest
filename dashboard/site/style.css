@@ -174,7 +174,6 @@ body.night { opacity: 0.35; }
 .summary-unknown { background: var(--panel); color: var(--muted); }
 
 /* ---- panels ---- */
-.main { display: block; }
 .panel {
   background: var(--panel);
   border: 1px solid var(--border);
@@ -354,12 +353,12 @@ body.night { opacity: 0.35; }
               border-top: 1px solid var(--border); }
 }
 
-/* ---- landscape: two columns ---- */
+/* ---- landscape: services page in two columns ---- */
 @media (orientation: landscape) and (min-width: 900px) {
   .time { font-size: 72px; }
-  .main { display: flex; align-items: flex-start; }
-  .panel-monitors { flex: 1 1 0; margin-right: 16px; }
-  .panel-cluster { flex: 1 1 0; }
+  #services { display: flex; align-items: flex-start; }
+  .panel-monitors { flex: 1 1 0; min-width: 0; margin-right: 16px; }
+  .panel-cluster { flex: 1 1 0; min-width: 0; }
   /* Narrower column: node name on its own line, meters side by side below it. */
   .node { flex-wrap: wrap; }
   .node-name { flex-basis: 100%; margin-bottom: 4px; }

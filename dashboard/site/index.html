@@ -29,20 +29,6 @@
         </div>
       </header>
 
-      <div class="main">
-        <section class="panel panel-monitors">
-          <h2 class="panel-title">サービス <span id="monitors-updated" class="updated"></span></h2>
-          <div id="monitors" class="monitors"></div>
-        </section>
-
-        <section class="panel panel-cluster">
-          <h2 class="panel-title">クラスタ <span id="cluster-updated" class="updated"></span></h2>
-          <div id="nodes" class="nodes"></div>
-          <h3 class="subtitle">問題のある Pod</h3>
-          <div id="pods" class="pods"></div>
-        </section>
-      </div>
-
       <section class="panel panel-weather">
         <h2 class="panel-title">天気 <span id="weather-updated" class="updated"></span></h2>
         <div id="weather" class="weather"></div>
@@ -65,6 +51,19 @@
         <p id="shopping-error" role="alert" hidden></p>
         <ul id="shopping-list" aria-label="登録済みの品物"></ul>
         <p id="shopping-empty">買い物リストは空です。</p>
+      </section>
+    </div>
+    <div class="page" id="services" role="region" aria-label="サービスとクラスタの監視">
+      <section class="panel panel-monitors">
+        <h2 class="panel-title">サービス <span id="monitors-updated" class="updated"></span></h2>
+        <div id="monitors" class="monitors"></div>
+      </section>
+
+      <section class="panel panel-cluster">
+        <h2 class="panel-title">クラスタ <span id="cluster-updated" class="updated"></span></h2>
+        <div id="nodes" class="nodes"></div>
+        <h3 class="subtitle">問題のある Pod</h3>
+        <div id="pods" class="pods"></div>
       </section>
     </div>
   </main>
