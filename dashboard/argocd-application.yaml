@@ -1,5 +1,8 @@
-# Not part of kustomization.yaml: apply once by hand to register the app in ArgoCD.
+# Apply by hand to register (or update) the app in Argo CD:
 #   kubectl apply -f dashboard/argocd-application.yaml
+# The manifests and the site live in pinfort/dashboard (root kustomization.yaml),
+# so a page change and its manifests ship in one PR there. That repo is private:
+# Argo CD needs a repository credential for it.
 apiVersion: argoproj.io/v1alpha1
 kind: AppProject
 metadata:
@@ -8,14 +11,20 @@ metadata:
 spec:
   description: dashboard
   sourceRepos:
-  - '*'
+  - git@github.com:pinfort/dashboard.git
   destinations:
   - name: '*'
     namespace: dashboard
     server: https://kubernetes.default.svc
+  # Only what the dashboard creates outside its namespace, so a commit to the
+  # dashboard repo can't add other cluster-wide objects.
   clusterResourceWhitelist:
-  - group: '*'
-    kind: '*'
+  - group: ''
+    kind: Namespace
+  - group: rbac.authorization.k8s.io
+    kind: ClusterRole
+  - group: rbac.authorization.k8s.io
+    kind: ClusterRoleBinding
   namespaceResourceWhitelist:
   - group: '*'
     kind: '*'
@@ -28,9 +37,9 @@ metadata:
 spec:
   project: dashboard
   source:
-    repoURL: git@github.com:pinfort/k8s-manifest.git
-    path: dashboard
-    targetRevision: HEAD
+    repoURL: git@github.com:pinfort/dashboard.git
+    path: .
+    targetRevision: main
   destination:
     server: https://kubernetes.default.svc
     namespace: dashboard
