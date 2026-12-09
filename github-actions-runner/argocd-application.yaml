@@ -1,0 +1,57 @@
+# Not part of kustomization.yaml: apply once by hand to register the app in ArgoCD.
+#   kubectl apply -f github-actions-runner/argocd-application.yaml
+#
+# The controller (Application "arc", chart gha-runner-scale-set-controller) is
+# managed only in the cluster. Keep this chart's targetRevision equal to the
+# controller's: ARC requires the controller and scale sets to share a version.
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: github-actions-runner
+  namespace: argocd
+spec:
+  sourceRepos:
+  - ghcr.io/actions/actions-runner-controller-charts
+  - git@github.com:pinfort/k8s-manifest.git
+  destinations:
+  - name: in-cluster
+    namespace: gh-actions-runner
+    server: https://kubernetes.default.svc
+  - name: in-cluster
+    namespace: gh-actions-system
+    server: https://kubernetes.default.svc
+  clusterResourceWhitelist:
+  - group: '*'
+    kind: '*'
+  namespaceResourceWhitelist:
+  - group: '*'
+    kind: '*'
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: arc-local-k3s
+  namespace: argocd
+spec:
+  project: github-actions-runner
+  sources:
+  # Runner scale set. The release name (= this app's name) is the runner label
+  # used by workflows: `runs-on: arc-local-k3s`.
+  - repoURL: ghcr.io/actions/actions-runner-controller-charts
+    chart: gha-runner-scale-set
+    targetRevision: 0.15.1
+    helm:
+      valuesObject:
+        githubConfigUrl: https://github.com/law-of-japan
+        # Pre-created Secret (sealed-secret.yaml); the chart does not create one.
+        githubConfigSecret: arc-github-config
+        controllerServiceAccount:
+          namespace: gh-actions-system
+          name: arc-gha-rs-controller
+  # GitHub credentials for the scale set.
+  - repoURL: git@github.com:pinfort/k8s-manifest.git
+    path: github-actions-runner
+    targetRevision: HEAD
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: gh-actions-runner
